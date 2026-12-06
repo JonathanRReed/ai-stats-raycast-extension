@@ -592,8 +592,8 @@ function LeaderboardSection({
     const aMissing = av == null || av === 0;
     const bMissing = bv == null || bv === 0;
     if (aMissing && bMissing) return 0;
-    if (aMissing) return 1; // push a to bottom
-    if (bMissing) return -1; // push b to bottom
+    if (aMissing) return 1;
+    if (bMissing) return -1;
     return METRIC_ASC[metric] ? (av as number) - (bv as number) : (bv as number) - (av as number);
   });
   // Filter main rows for current metric to avoid flashing in 'no data' entries while new metric loads
@@ -855,7 +855,6 @@ function ModelDetail({ model, pinnedIds, addPin, removePin }: ModelDetailProps) 
   const togglePin = async () => {
     const current = (lsPinnedIds ?? []).filter(Boolean);
     if (isPinned) {
-      // Unpin
       if (removePin) await removePin(displayModel.id);
       else await setLsPinnedIds(current.filter((id) => id !== displayModel.id));
       await showToast({ style: Toast.Style.Success, title: "Unpinned Model" });
