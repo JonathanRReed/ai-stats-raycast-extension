@@ -855,7 +855,6 @@ function ModelDetail({ model, pinnedIds, addPin, removePin }: ModelDetailProps) 
   const togglePin = async () => {
     const current = (lsPinnedIds ?? []).filter(Boolean);
     if (isPinned) {
-      // Unpin
       if (removePin) await removePin(displayModel.id);
       else await setLsPinnedIds(current.filter((id) => id !== displayModel.id));
       await showToast({ style: Toast.Style.Success, title: "Unpinned Model" });

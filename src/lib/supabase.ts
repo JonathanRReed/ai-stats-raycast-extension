@@ -8,7 +8,6 @@ let client: SupabaseClient | null = null;
 export function sb(): SupabaseClient {
   if (client) return client;
   const { SUPABASE_URL, SUPABASE_ANON_KEY } = getPreferenceValues<Prefs>();
-  // Fallback to environment variables if preferences are not set
   const ENV_URL = process.env.DEFAULT_SUPABASE_URL?.trim();
   const ENV_ANON = process.env.DEFAULT_SUPABASE_ANON_KEY?.trim();
   // Final fallback to hosted read-only project (publishable keys)

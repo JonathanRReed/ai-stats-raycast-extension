@@ -67,7 +67,6 @@ export function usePinnedModelsData(columns: string, overridePinnedIds?: string[
   return { pinnedModels: data as Model[], isLoading, revalidate, mutate, error } as const;
 }
 
-// Split rows into pinned and unpinned based on pinnedIds, preserving order of pinnedIds
 export function splitPinned<T extends { id: string }>(rows: T[], pinnedIds: string[]) {
   const set = new Set(pinnedIds);
   const pinned = rows.filter((r) => set.has(r.id)).sort((a, b) => pinnedIds.indexOf(a.id) - pinnedIds.indexOf(b.id));
@@ -75,7 +74,6 @@ export function splitPinned<T extends { id: string }>(rows: T[], pinnedIds: stri
   return { pinned, unpinned } as const;
 }
 
-// Order an array of pinned items by pinnedIds
 export function orderPinned<T extends { id: string }>(items: T[], pinnedIds: string[]) {
   return [...items].sort((a, b) => pinnedIds.indexOf(a.id) - pinnedIds.indexOf(b.id));
 }
